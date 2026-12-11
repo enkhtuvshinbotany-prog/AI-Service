@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사유림 맞춤형 산림사업 추천 대시보드 — 산림청 공공데이터</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'accent-tint': '#FEF3C7',
+        'chart-pine': '#253616',
+        'chart-cypress': '#516440',
+        'chart-cedar': '#83976F',
+        'chart-amber': '#B45309',
+        'chart-slate': '#596150',
+        'light-primary': '#253616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B4D2B',
+        'light-on-primary-container': '#E2F8C9',
+        'light-secondary': '#596150',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6D0',
+        'light-on-secondary-container': '#171E10',
+        'light-tertiary': '#763300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F1F5F0',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EE',
+        'light-surface-container': '#EFEEE8',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E4D7',
+        'light-on-surface-variant': '#44483F',
+        'light-outline': '#75786E',
+        'light-outline-variant': '#C5C8BC',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'light-inverse-primary': '#B8CEA1',
+        'dark-primary': '#B8CEA1',
+        'dark-on-primary': '#243516',
+        'dark-primary-container': '#3B4D2B',
+        'dark-on-primary-container': '#E2F8C9',
+        'dark-secondary': '#C1CAB4',
+        'dark-on-secondary': '#2B3324',
+        'dark-secondary-container': '#464E3E',
+        'dark-on-secondary-container': '#DDE6D0',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#783400',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#44483F',
+        'dark-on-surface-variant': '#C5C8BC',
+        'dark-outline': '#8F9287',
+        'dark-outline-variant': '#44483F',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+        'dark-inverse-primary': '#516440',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forest</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">사유림 맞춤형 산림사업 추천 대시보드</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">산림청 사유림 산림사업정보 · 사업수종 데이터 기반 산주 지원사업 조회</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md">기준 데이터: 산림사업 11,554건 · 수종 859건</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Filter Bar -->
+    <section aria-label="지역 및 수종 조건 필터" class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+          <!-- Region Select -->
+          <div class="lg:col-span-4">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">지역 / 지자체 선택</span>
+              <select id="filter-region" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all" data-design-text-token="body-md">전체 지자체 (전국)</option>
+                <option value="전북특별자치도 장수군" data-design-text-token="body-md">전북특별자치도 장수군</option>
+                <option value="경상남도 합천군" data-design-text-token="body-md">경상남도 합천군</option>
+                <option value="전라남도 신안군" data-design-text-token="body-md">전라남도 신안군</option>
+                <option value="경기도 화성시" data-design-text-token="body-md">경기도 화성시</option>
+                <option value="충청북도 청주시" data-design-text-token="body-md">충청북도 청주시</option>
+                <option value="대전광역시 유성구" data-design-text-token="body-md">대전광역시 유성구</option>
+                <option value="대전광역시 서구" data-design-text-token="body-md">대전광역시 서구</option>
+                <option value="충청북도 음성군" data-design-text-token="body-md">충청북도 음성군</option>
+                <option value="충청남도 예산군" data-design-text-token="body-md">충청남도 예산군</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Species Select -->
+          <div class="lg:col-span-4">
+            <label data-component-id="select-native-species" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">수종 선택</span>
+              <select id="filter-species" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all" data-design-text-token="body-md">전체 수종</option>
+                <option value="소나무" data-design-text-token="body-md">소나무</option>
+                <option value="편백" data-design-text-token="body-md">편백</option>
+                <option value="삼나무" data-design-text-token="body-md">삼나무</option>
+                <option value="리기테다소나무" data-design-text-token="body-md">리기테다소나무</option>
+                <option value="잣나무" data-design-text-token="body-md">잣나무</option>
+                <option value="침엽수" data-design-text-token="body-md">침엽수</option>
+                <option value="황칠나무" data-design-text-token="body-md">황칠나무</option>
+                <option value="벚나무(산벚)" data-design-text-token="body-md">벚나무(산벚)</option>
+                <option value="백합나무" data-design-text-token="body-md">백합나무</option>
+                <option value="헛개나무" data-design-text-token="body-md">헛개나무</option>
+                <option value="산딸나무" data-design-text-token="body-md">산딸나무</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="lg:col-span-4 flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="btn-apply-filter" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">맞춤 사업 조회</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="btn-reset-filter" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">초기화</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Preset Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">추천 조합:</span>
+          <button data-preset-region="all" data-preset-species="all" data-component-id="chip-filter-all" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-primary bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">전국 전체</span>
+          </button>
+          <button data-preset-region="전북특별자치도 장수군" data-preset-species="소나무" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">장수군 · 소나무</span>
+          </button>
+          <button data-preset-region="경상남도 합천군" data-preset-species="편백" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">합천군 · 편백</span>
+          </button>
+          <button data-preset-region="전라남도 신안군" data-preset-species="황칠나무" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">신안군 · 황칠나무</span>
+          </button>
+          <button data-preset-region="경기도 화성시" data-preset-species="all" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">화성시 · 전체 수종</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 2. Summary KPI Row (3-column) -->
+      <section aria-label="요약 KPI 지표" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- KPI 1: Matched Projects -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">매칭된 추천 사업 수</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">assignment</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-xs">
+            <p id="kpi-count" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">24</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">건</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-count-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">실시설계 18건 · 시공 4건 · 감리 2건</p>
+          </div>
+        </article>
+
+        <!-- KPI 2: Supported Area Summary -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">지원 계획 면적 요약</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">landscape</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <p id="kpi-area-ha" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">88.45</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ha</span>
+            <span id="kpi-area-sqm" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">(884,541㎡)</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="kpi-area-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">건당 평균 지원 면적 3.69ha</p>
+          </div>
+        </article>
+
+        <!-- KPI 3: Planned Trees & Primary Recommendation -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">총 추진본수 및 최다 사업유형</h2>
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">park</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <p id="kpi-trees" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">152,640</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">본</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-top-type" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">최다 추천: 경제림 조림사업 (45.8%)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3 & 4. 4:8 Split (Chart Left, Detailed Table Right) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- 3. Data Visualization: Project Type Breakdown (4 cols) -->
+        <article data-component-id="panel-chart" data-component-type="card" data-component-variant="outlined" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">사업 유형별 비중</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">조회된 조건 내 산림사업 분포</p>
+            </div>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-tint text-accent font-label text-label-md" data-design-text-token="label-md">유형 분석</span>
+          </header>
+
+          <!-- SVG Donut Chart -->
+          <div class="flex items-center justify-center py-gutter-sm">
+            <div class="relative w-48 h-48 flex items-center justify-center">
+              <svg id="donut-svg" viewBox="0 0 160 160" class="w-48 h-48 -rotate-90" role="img" aria-label="사업 유형별 비중 도넛 차트">
+                <circle cx="80" cy="80" r="58" fill="none" stroke="currentColor" stroke-width="22" class="text-light-surface-container"></circle>
+                <g id="donut-segments"></g>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">총 사업</span>
+                <span id="donut-center-count" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">24</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend & Horizontal Percentage Bars -->
+          <div id="chart-breakdown-list" class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <!-- 4. Detailed List: Recommended Forestry Projects Table (8 cols) -->
+        <article data-component-id="panel-table" data-component-type="card" data-component-variant="outlined" class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">추천 산림사업 상세 목록</h2>
+              <p id="table-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">선택한 지역과 수종에 매칭된 산림청 사유림 사업 이력 및 설계 기준입니다.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="table-badge-count" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">24건 표시</span>
+            </div>
+          </header>
+
+          <!-- Table Container -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="pl-gutter-md pr-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">지자체 / 기관명</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">추천 사업명 · 유형</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">수종 (묘령)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">용역구분</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap">
+                    <span data-design-text-token="label-md">계획면적</span>
+                  </th>
+                  <th scope="col" class="pl-gutter-sm pr-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap">
+                    <span data-design-text-token="label-md">추진본수</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="projects-table-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (hidden when rows exist) -->
+          <div id="table-empty-state" class="hidden px-gutter-lg py-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">선택한 지역 및 수종 조건에 해당하는 산림사업 이력이 없습니다.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">지자체를 &#39;전체 지자체&#39;로 변경하거나 다른 추천 조합 칩을 선택해 보세요.</p>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        { region: '전북특별자치도 장수군', title: '경제림 조림사업 (춘기)', type: '조림사업', species: '소나무', age: '1-0', service: '실시설계', area: 64000, trees: 19200, code: '546000008202100112', pnu: '4574031021200450001' },
+        { region: '전북특별자치도 장수군', title: '큰나무가꾸기 숲가꾸기사업', type: '숲가꾸기', species: '소나무', age: '2-0', service: '실시설계', area: 42000, trees: 8400, code: '546000008202100118', pnu: '4574032024200120003' },
+        { region: '전북특별자치도 장수군', title: '조림지가꾸기 및 풀베기사업', type: '조림지가꾸기/풀베기', species: '소나무', age: '1-0', service: '시공', area: 28000, trees: 6500, code: '546000008202000084', pnu: '4574033022200880000' },
+        { region: '전북특별자치도 장수군', title: '미세먼지저감 공익숲가꾸기', type: '숲가꾸기', species: '편백', age: '1-0', service: '실시설계', area: 35000, trees: 10500, code: '546000008202100205', pnu: '4574034025200190002' },
+        { region: '전북특별자치도 장수군', title: '소나무재선충병 예방 방제사업', type: '산림병해충방제', species: '소나무', age: '2-0', service: '감리', area: 50000, trees: 4200, code: '546000008202100301', pnu: '4574031021200910004' },
+        { region: '경상남도 합천군', title: '편백 특화 경제림 조림사업', type: '조림사업', species: '편백', age: '1-0', service: '실시설계', area: 85000, trees: 25500, code: '548000008202000243', pnu: '4889032030200040000' },
+        { region: '경상남도 합천군', title: '침엽수 어린나무가꾸기사업', type: '숲가꾸기', species: '침엽수', age: '1-0', service: '실시설계', area: 10000, trees: 3000, code: '548000008202000243', pnu: '4889043022201780001' },
+        { region: '경상남도 합천군', title: '사유림 침엽수 솎아베기 사업', type: '숲가꾸기', species: '침엽수', age: '1-0', service: '실시설계', area: 30000, trees: 9000, code: '548000008202100443', pnu: '4889025022200930003' },
+        { region: '경상남도 합천군', title: '편백 조림지 풀베기 및 덩굴제거', type: '조림지가꾸기/풀베기', species: '편백', age: '2-0', service: '시공', area: 24000, trees: 7200, code: '548000008202100490', pnu: '4889032030200150002' },
+        { region: '전라남도 신안군', title: '도서지역 황칠나무 특용수 조림', type: '조림사업', species: '황칠나무', age: '1-0', service: '실시설계', area: 45000, trees: 13500, code: '542000008202100155', pnu: '4691031022200310001' },
+        { region: '전라남도 신안군', title: '해안 방풍림 소나무 가꾸기사업', type: '숲가꾸기', species: '소나무', age: '1-2', service: '실시설계', area: 32000, trees: 6400, code: '542000008202100188', pnu: '4691032021200770000' },
+        { region: '전라남도 신안군', title: '황칠나무 조림지가꾸기사업', type: '조림지가꾸기/풀베기', species: '황칠나무', age: '1-0', service: '시공', area: 18000, trees: 5400, code: '542000008202100201', pnu: '4691031022200390004' },
+        { region: '경기도 화성시', title: '백합나무 탄소흡수원 조림사업', type: '조림사업', species: '백합나무', age: '1-0', service: '실시설계', area: 3700, trees: 1110, code: '553000008202000321', pnu: '4159011000200510000' },
+        { region: '경기도 화성시', title: '헛개나무 밀원수림 조성사업', type: '조림사업', species: '헛개나무', age: '1-0', service: '실시설계', area: 20000, trees: 6000, code: '553000008202000321', pnu: '4159011100200380000' },
+        { region: '경기도 화성시', title: '편백 유아숲 인근 숲가꾸기', type: '숲가꾸기', species: '편백', age: '2-0', service: '실시설계', area: 1300, trees: 390, code: '553000008202000321', pnu: '4159031026105420003' },
+        { region: '충청북도 청주시', title: '소나무 공익림 가꾸기사업', type: '숲가꾸기', species: '소나무', age: '1-0', service: '실시설계', area: 10000, trees: 500, code: '571000008202100450', pnu: '4374525038200100001' },
+        { region: '충청북도 청주시', title: '편백 춘기 경제림 조림사업', type: '조림사업', species: '편백', age: '1-0', service: '실시설계', area: 50000, trees: 500, code: '571000008202100450', pnu: '4374525038200100002' },
+        { region: '충청북도 청주시', title: '삼나무 우량목 육성 조림사업', type: '조림사업', species: '삼나무', age: '1-2', service: '실시설계', area: 60000, trees: 500, code: '571000008202100450', pnu: '4374525038200100003' },
+        { region: '대전광역시 유성구', title: '산딸나무 경관림 조성사업', type: '조림사업', species: '산딸나무', age: '1-0', service: '실시설계', area: 31212, trees: 300, code: '367000008202100482', pnu: '3020010300200470006' },
+        { region: '대전광역시 유성구', title: '벚나무(산벚) 도로변 숲가꾸기', type: '숲가꾸기', species: '벚나무(산벚)', age: '1-2', service: '시공', area: 22400, trees: 1800, code: '367000008202100510', pnu: '3020010400101220001' },
+        { region: '대전광역시 서구', title: '소나무 재선충병 방제 및 가꾸기', type: '산림병해충방제', species: '소나무', age: '1-2-2', service: '감리', area: 88000, trees: 2400, code: '366000008202100483', pnu: '3017012400200600005' },
+        { region: '충청북도 음성군', title: '잣나무 수종갱신 조림사업', type: '조림사업', species: '잣나무', age: '1-0', service: '실시설계', area: 33000, trees: 9900, code: '447000008202000438', pnu: '4423025321102830010' },
+        { region: '충청남도 예산군', title: '리기테다소나무 조림지가꾸기', type: '조림지가꾸기/풀베기', species: '리기테다소나무', age: '1-0', service: '실시설계', area: 41000, trees: 12300, code: '448000008202100192', pnu: '4481031021200640002' },
+        { region: '충청남도 예산군', title: '리기테다소나무 큰나무가꾸기', type: '숲가꾸기', species: '리기테다소나무', age: '2-0', service: '실시설계', area: 61929, trees: 7140, code: '448000008202100215', pnu: '4481032022200180005' }
+      ];
+
+      const TYPE_COLORS = {
+        '조림사업': { strokeClass: 'text-chart-pine', bgClass: 'bg-chart-pine', label: '조림사업' },
+        '숲가꾸기': { strokeClass: 'text-chart-cypress', bgClass: 'bg-chart-cypress', label: '숲가꾸기' },
+        '조림지가꾸기/풀베기': { strokeClass: 'text-chart-amber', bgClass: 'bg-chart-amber', label: '조림지가꾸기/풀베기' },
+        '산림병해충방제': { strokeClass: 'text-chart-slate', bgClass: 'bg-chart-slate', label: '산림병해충방제' }
+      };
+
+      const regionSelect = document.getElementById('filter-region');
+      const speciesSelect = document.getElementById('filter-species');
+      const applyBtn = document.getElementById('btn-apply-filter');
+      const resetBtn = document.getElementById('btn-reset-filter');
+      const presetChips = document.querySelectorAll('.preset-chip');
+
+      function formatNumber(n) {
+        return n.toLocaleString('ko-KR');
+      }
+
+      function renderDashboard() {
+        const selectedRegion = regionSelect.value;
+        const selectedSpecies = speciesSelect.value;
+
+        const filtered = PROJECTS.filter(function (p) {
+          const matchRegion = selectedRegion === 'all' || p.region === selectedRegion;
+          const matchSpecies = selectedSpecies === 'all' || p.species === selectedSpecies;
+          return matchRegion && matchSpecies;
+        });
+
+        // Update KPI 1: Count & Service breakdown
+        const count = filtered.length;
+        const serviceCounts = { '실시설계': 0, '시공': 0, '감리': 0 };
+        filtered.forEach(function (p) {
+          serviceCounts[p.service] = (serviceCounts[p.service] || 0) + 1;
+        });
+        document.getElementById('kpi-count').textContent = formatNumber(count);
+        document.getElementById('kpi-count-sub').textContent =
+          '실시설계 ' + serviceCounts['실시설계'] + '건 · 시공 ' + serviceCounts['시공'] + '건 · 감리 ' + serviceCounts['감리'] + '건';
+
+        // Update KPI 2: Area
+        const totalAreaSqm = filtered.reduce(function (sum, p) { return sum + p.area; }, 0);
+        const totalAreaHa = totalAreaSqm / 10000;
+        const avgAreaHa = count > 0 ? totalAreaHa / count : 0;
+        document.getElementById('kpi-area-ha').textContent = totalAreaHa.toFixed(2);
+        document.getElementById('kpi-area-sqm').textContent = '(' + formatNumber(totalAreaSqm) + '㎡)';
+        document.getElementById('kpi-area-sub').textContent = count > 0
+          ? '건당 평균 지원 면적 ' + avgAreaHa.toFixed(2) + 'ha'
+          : '조회된 사업이 없습니다';
+
+        // Update KPI 3: Trees & Top type
+        const totalTrees = filtered.reduce(function (sum, p) { return sum + p.trees; }, 0);
+        document.getElementById('kpi-trees').textContent = formatNumber(totalTrees);
+
+        const typeCounts = {};
+        filtered.forEach(function (p) {
+          typeCounts[p.type] = (typeCounts[p.type] || 0) + 1;
+        });
+        const sortedTypes = Object.entries(typeCounts).sort(function (a, b) { return b[1] - a[1]; });
+        if (sortedTypes.length > 0) {
+          const topType = sortedTypes[0];
+          const topPct = ((topType[1] / count) * 100).toFixed(1);
+          document.getElementById('kpi-top-type').textContent = '최다 추천: ' + topType[0] + ' (' + topPct + '%)';
+        } else {
+          document.getElementById('kpi-top-type').textContent = '최다 추천: 해당 없음';
+        }
+
+        // Update Donut Chart
+        document.getElementById('donut-center-count').textContent = formatNumber(count);
+        const donutSegments = document.getElementById('donut-segments');
+        const breakdownList = document.getElementById('chart-breakdown-list');
+        donutSegments.innerHTML = '';
+        breakdownList.innerHTML = '';
+
+        const radius = 58;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        if (count === 0) {
+          breakdownList.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant">표시할 사업 유형 데이터가 없습니다.</p>';
+        } else {
+          sortedTypes.forEach(function (entry) {
+            const typeName = entry[0];
+            const typeCount = entry[1];
+            const pct = (typeCount / count) * 100;
+            const segLen = (typeCount / count) * circumference;
+            const meta = TYPE_COLORS[typeName] || { strokeClass: 'text-chart-cedar', bgClass: 'bg-chart-cedar', label: typeName };
+
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', '80');
+            circle.setAttribute('cy', '80');
+            circle.setAttribute('r', String(radius));
+            circle.setAttribute('fill', 'none');
+            circle.setAttribute('stroke', 'currentColor');
+            circle.setAttribute('stroke-width', '22');
+            circle.setAttribute('stroke-dasharray', segLen.toFixed(2) + ' ' + circumference.toFixed(2));
+            circle.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+            circle.setAttribute('class', meta.strokeClass);
+            donutSegments.appendChild(circle);
+            offset += segLen;
+
+            const row = document.createElement('div');
+            row.className = 'flex flex-col gap-gutter-xs';
+            row.innerHTML =
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<div class="flex items-center gap-gutter-sm">' +
+                  '<span class="w-3 h-3 rounded-sm ' + meta.bgClass + ' shrink-0"></span>' +
+                  '<span class="font-body text-body-sm text-light-on-surface">' + meta.label + '</span>' +
+                '</div>' +
+                '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + typeCount + '건 (' + pct.toFixed(1) + '%)</span>' +
+              '</div>' +
+              '<div class="w-full h-2 rounded-sm bg-light-surface-container overflow-hidden">' +
+                '<div class="h-full ' + meta.bgClass + '" style="width: ' + pct.toFixed(1) + '%;"></div>' +
+              '</div>';
+            breakdownList.appendChild(row);
+          });
+        }
+
+        // Update Table
+        const tbody = document.getElementById('projects-table-body');
+        const emptyState = document.getElementById('table-empty-state');
+        document.getElementById('table-badge-count').textContent = formatNumber(count) + '건 표시';
+
+        tbody.innerHTML = '';
+        if (count === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          filtered.forEach(function (p) {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+            const ha = (p.area / 10000).toFixed(2);
+            const serviceBadgeClass = p.service === '시공'
+              ? 'bg-accent-tint text-accent'
+              : 'bg-light-secondary-container text-light-on-secondary-container';
+
+            tr.innerHTML =
+              '<td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap">' +
+                '<span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">' + p.region + '</span>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm">' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-body text-body-md text-light-on-surface whitespace-nowrap" data-design-text-token="body-md">' + p.title + '</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-md">' + p.type + ' · ' + p.code + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm whitespace-nowrap">' +
+                '<span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">' + p.species + ' (' + p.age + ')</span>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm whitespace-nowrap">' +
+                '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md ' + serviceBadgeClass + '" data-design-text-token="label-md">' + p.service + '</span>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">' +
+                '<div class="flex flex-col items-end">' +
+                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">' + ha + 'ha</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">' + formatNumber(p.area) + '㎡</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap">' +
+                '<span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">' + formatNumber(p.trees) + '본</span>' +
+              '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+
+        // Sync preset chip active state
+        presetChips.forEach(function (chip) {
+          const isMatch = chip.getAttribute('data-preset-region') === selectedRegion &&
+                          chip.getAttribute('data-preset-species') === selectedSpecies;
+          chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            chip.className = 'preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-primary bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change';
+          } else {
+            chip.className = 'preset-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change';
+          }
+        });
+      }
+
+      applyBtn.addEventListener('click', renderDashboard);
+      regionSelect.addEventListener('change', renderDashboard);
+      speciesSelect.addEventListener('change', renderDashboard);
+
+      resetBtn.addEventListener('click', function () {
+        regionSelect.value = 'all';
+        speciesSelect.value = 'all';
+        renderDashboard();
+      });
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          regionSelect.value = chip.getAttribute('data-preset-region');
+          speciesSelect.value = chip.getAttribute('data-preset-species');
+          renderDashboard();
+        });
+      });
+
+      renderDashboard();
+    })();
+  </script>
+
+
+</body></html>

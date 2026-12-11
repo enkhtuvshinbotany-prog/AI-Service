@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>산림사업 상세 신청 가이드 — 산림청 공공데이터</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'accent-tint': '#FEF3C7',
+        'chart-pine': '#253616',
+        'chart-cypress': '#516440',
+        'chart-cedar': '#83976F',
+        'chart-amber': '#B45309',
+        'chart-slate': '#596150',
+        'light-primary': '#253616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B4D2B',
+        'light-on-primary-container': '#E2F8C9',
+        'light-secondary': '#596150',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6D0',
+        'light-on-secondary-container': '#171E10',
+        'light-tertiary': '#763300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F1F5F0',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EE',
+        'light-surface-container': '#EFEEE8',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E4D7',
+        'light-on-surface-variant': '#44483F',
+        'light-outline': '#75786E',
+        'light-outline-variant': '#C5C8BC',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'light-inverse-primary': '#B8CEA1',
+        'dark-primary': '#B8CEA1',
+        'dark-on-primary': '#243516',
+        'dark-primary-container': '#3B4D2B',
+        'dark-on-primary-container': '#E2F8C9',
+        'dark-secondary': '#C1CAB4',
+        'dark-on-secondary': '#2B3324',
+        'dark-secondary-container': '#464E3E',
+        'dark-on-secondary-container': '#DDE6D0',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#783400',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#44483F',
+        'dark-on-surface-variant': '#C5C8BC',
+        'dark-outline': '#8F9287',
+        'dark-outline-variant': '#44483F',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+        'dark-inverse-primary': '#516440',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header (Shell parity with ForestProjectDashboard & SubsidyComparison) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forest</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">사유림 맞춤형 산림사업 추천 대시보드</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">산림청 사유림 산림사업정보 · 사업수종 데이터 기반 산주 지원사업 조회</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md">기준 데이터: 산림사업 11,554건 · 수종 859건</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Guide Header & Project Type Selector -->
+    <section aria-label="산림사업 유형별 신청 가이드 선택" class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">산림사업 상세 신청 가이드</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">사업 유형별 신청 자격, 구비서류 및 지자체 접수 절차를 안내합니다.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">대상 사업 유형:</span>
+          <button data-guide-type="조림사업" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-primary bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">조림사업 (경제림·특용수)</span>
+          </button>
+          <button data-guide-type="숲가꾸기" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">숲가꾸기 (어린나무·큰나무)</span>
+          </button>
+          <button data-guide-type="조림지가꾸기" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">조림지가꾸기 · 풀베기</span>
+          </button>
+          <button data-guide-type="산림병해충방제" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">산림병해충 방제</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Guide Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 1. Summary KPI Row (3-column) -->
+      <section aria-label="신청 핵심 요건 요약" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">신청 접수 기간</h3>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">calendar_month</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-xs">
+            <p id="guide-period" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">춘기 2~4월 · 추기 9~11월</p>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="guide-period-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">전년도 하반기(9~10월) 사전 수요조사 병행</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">최소 신청 면적 기준</h3>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">straighten</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <p id="guide-min-area" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">0.50</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ha 이상</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="guide-min-area-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">인접 필지 합산 및 공동 산주 단지화 신청 가능</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">재원 지원 및 자부담 비율</h3>
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">verified</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <p id="guide-support-rate" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">90%</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">보조 (자부담 10%)</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="guide-support-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">국고 70% · 지방비 20% · 산주 자부담 10%</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. 4:8 Split (Procedure Left, Documents & Municipal Table Right) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left: Step-by-Step Procedure (4 cols) -->
+        <article data-component-id="panel-steps" data-component-type="card" data-component-variant="outlined" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">단계별 신청 절차</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">접수부터 사업 완료 정산까지의 표준 흐름</p>
+            </div>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">4단계</span>
+          </header>
+
+          <ol id="guide-steps-list" class="flex flex-col divide-y divide-light-outline-variant">
+            <!-- Populated by JS -->
+          </ol>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">info</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">신청 시 유의사항</span>
+            </div>
+            <p id="guide-notice" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              조림 후 5년 이내 임의로 벌채하거나 타 용도로 전용할 경우 보조금 환수 대상이 될 수 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Right: Documents Checklist & Municipal Contact Table (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Required Documents Checklist -->
+          <article data-component-id="panel-checklist" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">필수 구비서류 체크리스트</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">준비된 서류를 체크하여 지자체 방문 전 누락 여부를 확인하세요.</p>
+              </div>
+              <span id="doc-progress-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-accent-tint text-accent font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">0 / 5 준비 완료</span>
+            </header>
+
+            <ul id="guide-docs-list" class="flex flex-col divide-y divide-light-outline-variant">
+              <!-- Populated by JS -->
+            </ul>
+          </article>
+
+          <!-- Municipal Reception Desk Table -->
+          <article data-component-id="panel-table" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">주요 지자체별 접수 부서 및 문의처</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">임야 소재지 시·군·구청 산림 담당 부서 또는 관할 산림조합으로 접수합니다.</p>
+              </div>
+            </header>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="pl-gutter-md pr-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="label-md">지자체 / 기관명</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="label-md">담당 부서</span>
+                    </th>
+                    <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                      <span data-design-text-token="label-md">접수 방식</span>
+                    </th>
+                    <th scope="col" class="pl-gutter-sm pr-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md">대표 문의처</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">전북특별자치도 장수군</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">산림녹지과 산림경영팀</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">방문 · 산림조합 대행</span></td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">063-350-2410</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">경상남도 합천군</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">산림과 조림육림담당</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">방문 · 우편 접수</span></td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">055-930-3520</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">전라남도 신안군</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">정원산림과 산림자원팀</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">읍·면사무소 경유</span></td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">061-240-8450</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">경기도 화성시</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">산림휴양과 산림보호팀</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">방문 · 전자민원</span></td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">031-5189-2310</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">충청북도 청주시</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">산림관리과 산림사업팀</span></td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">방문 · 산림조합 대행</span></td>
+                    <td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">043-201-2830</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const GUIDE_DATA = {
+        '조림사업': {
+          period: '춘기 2~4월 · 추기 9~11월',
+          periodSub: '전년도 하반기(9~10월) 사전 수요조사 병행',
+          minArea: '0.50',
+          minAreaSub: '인접 필지 합산 및 공동 산주 단지화 신청 가능',
+          supportRate: '90%',
+          supportSub: '국고 70% · 지방비 20% · 산주 자부담 10%',
+          notice: '조림 후 5년 이내 임의로 벌채하거나 타 용도로 전용할 경우 보조금 환수 대상이 될 수 있습니다.',
+          steps: [
+            { step: '1단계 · 대상지 확인', desc: '필지고유번호(PNU) 기준 임야대장 및 입목 축적·수종 적합성을 사전 확인합니다.' },
+            { step: '2단계 · 사업 신청서 제출', desc: '임야 소재지 시·군·구 산림부서 또는 관할 산림조합에 조림 신청서와 동의서를 제출합니다.' },
+            { step: '3단계 · 실시설계 및 현장조사', desc: '산림기술용역업체가 현장을 측량하여 식재 본수, 묘령(1-0, 2-0 등), 조림 단가를 확정합니다.' },
+            { step: '4단계 · 식재 시공 및 감리·정산', desc: '선정된 시공업체가 묘목을 식재하고, 감리 검수 완료 후 보조금이 지급됩니다.' }
+          ],
+          docs: [
+            { name: '사유림 조림사업 신청서', issuer: '시·군·구청 산림과 비치', required: true },
+            { name: '임야대장 및 토지등기부등본', issuer: '정부24 / 인터넷등기소', required: true },
+            { name: '산림사업 실행 동의서 (공동소유 시 전원 날인)', issuer: '지자체 서식', required: true },
+            { name: '토지이용계획확인원 및 지적도', issuer: '토지이음(eum.go.kr)', required: true },
+            { name: '산림경영계획서 인가증 (보유 시 가점)', issuer: '관할 지자체 / 산림조합', required: false }
+          ]
+        },
+        '숲가꾸기': {
+          period: '연중 수시 (상반기 집중)',
+          periodSub: '매년 1~3월 대상지 선정 및 실시설계 착수',
+          minArea: '1.00',
+          minAreaSub: '큰나무가꾸기·공익숲가꾸기는 1ha 이상 권장',
+          supportRate: '90~100%',
+          supportSub: '국고 50~70% · 지방비 30~40% (공익림 전액 지원)',
+          notice: '솎아베기 산물 수집 시 작업로 개설 동의가 필요할 수 있으며, 산림경영계획 인가 임야는 우선 선정됩니다.',
+          steps: [
+            { step: '1단계 · 임분 현황 점검', desc: '조림 후 5년 이상 경과한 어린나무 또는 15년 이상 된 큰나무 임분 여부를 확인합니다.' },
+            { step: '2단계 · 숲가꾸기 신청 접수', desc: '지자체 산림과에 산림사업 동의서와 필지 정보를 제출합니다.' },
+            { step: '3단계 · 설계 및 작업 구역 확정', desc: '밀도 조절 기준에 따라 간벌·가지치기·어린나무가꾸기 물량을 산정합니다.' },
+            { step: '4단계 · 작업 실행 및 완료 검사', desc: '지자체 또는 대행기관이 작업을 완료하고 산물 정리 및 감리 검수를 진행합니다.' }
+          ],
+          docs: [
+            { name: '숲가꾸기 사업 신청 및 실행 동의서', issuer: '시·군·구청 산림과', required: true },
+            { name: '임야대장 및 등기사항전부증명서', issuer: '정부24 / 인터넷등기소', required: true },
+            { name: '소유자 신분증 사본 및 연락처', issuer: '본인 지참', required: true },
+            { name: '대리 신청 시 위임장 및 인감증명서', issuer: '주민센터', required: false },
+            { name: '산림경영계획서 사본 (해당 시)', issuer: '산림조합 / 지자체', required: false }
+          ]
+        },
+        '조림지가꾸기': {
+          period: '5~9월 (하절기 집중)',
+          periodSub: '풀베기 6~8월, 덩굴제거 8~10월 실행',
+          minArea: '0.50',
+          minAreaSub: '최근 1~5년 이내 조림 완료 필지 우선 지원',
+          supportRate: '90%',
+          supportSub: '국고 60~70% · 지방비 20~30% · 자부담 10%',
+          notice: '조림 후 5년간 연 1~2회 풀베기·덩굴제거를 실시해야 묘목 활착률이 유지됩니다.',
+          steps: [
+            { step: '1단계 · 조림 이력 확인', desc: '과거 조림사업 번호 및 식재 수종(묘령)을 확인합니다.' },
+            { step: '2단계 · 풀베기·덩굴제거 신청', desc: '하절기 전 지자체 산림부서에 조림지가꾸기 사업 참여를 신청합니다.' },
+            { step: '3단계 · 현장 확인 및 물량 산정', desc: '잡초·덩굴 번성 정도를 조사하여 작업 횟수(1~2회)를 결정합니다.' },
+            { step: '4단계 · 작업 완료 및 사후 점검', desc: '예초 및 덩굴 제거 완료 후 묘목 피해 여부를 검수합니다.' }
+          ],
+          docs: [
+            { name: '조림지가꾸기 사업 실행 동의서', issuer: '시·군·구청 산림과', required: true },
+            { name: '과거 조림사업 내역 확인서 또는 PNU 정보', issuer: '지자체 산림부서', required: true },
+            { name: '임야대장 및 소유자 신분증 사본', issuer: '정부24', required: true },
+            { name: '공동소유자 동의서 (해당 시)', issuer: '지자체 서식', required: false },
+            { name: '통장 사본 (직접 실행 정산 시)', issuer: '본인', required: false }
+          ]
+        },
+        '산림병해충방제': {
+          period: '연중 수시 (발생 즉시)',
+          periodSub: '소나무재선충병 등 긴급 방제는 연중 상시 대응',
+          minArea: '제한 없음',
+          minAreaSub: '피해목 1본 이상 발생 시에도 방제 대상 포함',
+          supportRate: '100%',
+          supportSub: '국고 70% · 지방비 30% (긴급 방제 자부담 없음)',
+          notice: '소나무류 반출금지구역 내에서는 산주 임의 벌채 및 이동이 엄격히 제한되므로 반드시 지자체에 먼저 신고하세요.',
+          steps: [
+            { step: '1단계 · 피해 의심목 신고', desc: '잎 변색, 고사목 발견 시 즉시 시·군·구 산림병해충 예찰방제단에 신고합니다.' },
+            { step: '2단계 · 시료 채취 및 정밀 검경', desc: '담당 공무원이 현장을 방문하여 감염 여부를 확인합니다.' },
+            { step: '3단계 · 방제 설계 및 동의서 징구', desc: '소나무재선충병·돌발해충 방제(훈증, 파쇄, 나무주사) 방식을 결정합니다.' },
+            { step: '4단계 · 방제 실행 및 이력 관리', desc: '전문 방제업체가 작업을 수행하고 감리 확인으로 종결합니다.' }
+          ],
+          docs: [
+            { name: '산림병해충 발생 신고서 및 방제 동의서', issuer: '시·군·구청 산림과', required: true },
+            { name: '피해 필지 지번(PNU) 및 위치 안내도', issuer: '지자체 확인 가능', required: true },
+            { name: '임야 소유자 연락처 및 신분증', issuer: '본인', required: true },
+            { name: '산림경영계획서 (연계 방제 시)', issuer: '지자체', required: false },
+            { name: '인근 도로 진입 동의서 (중장비 진입 시)', issuer: '해당 시', required: false }
+          ]
+        }
+      };
+
+      const guideChips = document.querySelectorAll('.guide-chip');
+      let currentType = '조림사업';
+
+      function updateChecklistProgress() {
+        const checkboxes = document.querySelectorAll('.doc-checkbox');
+        const checked = Array.from(checkboxes).filter(function (cb) { return cb.checked; }).length;
+        document.getElementById('doc-progress-badge').textContent = checked + ' / ' + checkboxes.length + ' 준비 완료';
+      }
+
+      function renderGuide(type) {
+        currentType = type;
+        const data = GUIDE_DATA[type];
+        if (!data) return;
+
+        document.getElementById('guide-period').textContent = data.period;
+        document.getElementById('guide-period-sub').textContent = data.periodSub;
+        document.getElementById('guide-min-area').textContent = data.minArea;
+        document.getElementById('guide-min-area-sub').textContent = data.minAreaSub;
+        document.getElementById('guide-support-rate').textContent = data.supportRate;
+        document.getElementById('guide-support-sub').textContent = data.supportSub;
+        document.getElementById('guide-notice').textContent = data.notice;
+
+        // Render Steps
+        const stepsList = document.getElementById('guide-steps-list');
+        stepsList.innerHTML = '';
+        data.steps.forEach(function (s) {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm flex flex-col gap-gutter-xs';
+          li.innerHTML =
+            '<span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">' + s.step + '</span>' +
+            '<p class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">' + s.desc + '</p>';
+          stepsList.appendChild(li);
+        });
+
+        // Render Docs Checklist
+        const docsList = document.getElementById('guide-docs-list');
+        docsList.innerHTML = '';
+        data.docs.forEach(function (d, idx) {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm flex items-center justify-between gap-gutter-md';
+          const badgeClass = d.required
+            ? 'bg-light-secondary-container text-light-on-secondary-container'
+            : 'bg-light-surface-container text-light-on-surface-variant';
+          const badgeText = d.required ? '필수' : '해당 시';
+
+          li.innerHTML =
+            '<label class="flex items-center gap-gutter-sm cursor-pointer flex-1">' +
+              '<input type="checkbox" class="doc-checkbox rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary" id="doc-' + idx + '">' +
+              '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + d.name + '</span>' +
+            '</label>' +
+            '<div class="flex items-center gap-gutter-sm shrink-0">' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">' + d.issuer + '</span>' +
+              '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md ' + badgeClass + '" data-design-text-token="label-md">' + badgeText + '</span>' +
+            '</div>';
+          docsList.appendChild(li);
+        });
+
+        document.querySelectorAll('.doc-checkbox').forEach(function (cb) {
+          cb.addEventListener('change', updateChecklistProgress);
+        });
+        updateChecklistProgress();
+
+        // Sync chip active styles
+        guideChips.forEach(function (chip) {
+          const isMatch = chip.getAttribute('data-guide-type') === currentType;
+          chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            chip.className = 'guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-primary bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change ease-state-change';
+          } else {
+            chip.className = 'guide-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change';
+          }
+        });
+      }
+
+      guideChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          renderGuide(chip.getAttribute('data-guide-type'));
+        });
+      });
+
+      renderGuide('조림사업');
+    })();
+  </script>
+
+
+</body></html>

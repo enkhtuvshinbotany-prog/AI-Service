@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>지역 및 수종별 지원금 비교 — 산림청 공공데이터</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'accent-tint': '#FEF3C7',
+        'chart-pine': '#253616',
+        'chart-cypress': '#516440',
+        'chart-cedar': '#83976F',
+        'chart-amber': '#B45309',
+        'chart-slate': '#596150',
+        'light-primary': '#253616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B4D2B',
+        'light-on-primary-container': '#E2F8C9',
+        'light-secondary': '#596150',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE6D0',
+        'light-on-secondary-container': '#171E10',
+        'light-tertiary': '#763300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#331200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F1F5F0',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EE',
+        'light-surface-container': '#EFEEE8',
+        'light-surface-container-high': '#E9E8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E4D7',
+        'light-on-surface-variant': '#44483F',
+        'light-outline': '#75786E',
+        'light-outline-variant': '#C5C8BC',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EB',
+        'light-inverse-primary': '#B8CEA1',
+        'dark-primary': '#B8CEA1',
+        'dark-on-primary': '#243516',
+        'dark-primary-container': '#3B4D2B',
+        'dark-on-primary-container': '#E2F8C9',
+        'dark-secondary': '#C1CAB4',
+        'dark-on-secondary': '#2B3324',
+        'dark-secondary-container': '#464E3E',
+        'dark-on-secondary-container': '#DDE6D0',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#783400',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0D0F0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#292A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#44483F',
+        'dark-on-surface-variant': '#C5C8BC',
+        'dark-outline': '#8F9287',
+        'dark-outline-variant': '#44483F',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312D',
+        'dark-inverse-primary': '#516440',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-on-background font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header (Shell parity with ForestProjectDashboard) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forest</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">사유림 맞춤형 산림사업 추천 대시보드</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">산림청 사유림 산림사업정보 · 사업수종 데이터 기반 산주 지원사업 조회</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md">기준 데이터: 산림사업 11,554건 · 수종 859건</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Comparison Filter Bar -->
+    <section aria-label="지역 및 수종 지원금 비교 조건" class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <div class="flex items-baseline gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">지역 및 수종별 지원금 비교</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">지자체별 보조 단가와 국고·지방비 지원 비율을 비교합니다.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-end">
+          <!-- Region A -->
+          <div class="lg:col-span-3">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">비교 지역 A</span>
+              <select id="compare-region-a" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="전북특별자치도 장수군" selected data-design-text-token="body-md">전북특별자치도 장수군</option>
+                <option value="경상남도 합천군" data-design-text-token="body-md">경상남도 합천군</option>
+                <option value="전라남도 신안군" data-design-text-token="body-md">전라남도 신안군</option>
+                <option value="경기도 화성시" data-design-text-token="body-md">경기도 화성시</option>
+                <option value="충청북도 청주시" data-design-text-token="body-md">충청북도 청주시</option>
+                <option value="충청남도 예산군" data-design-text-token="body-md">충청남도 예산군</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Region B -->
+          <div class="lg:col-span-3">
+            <label data-component-id="select-native-region-b" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">비교 지역 B</span>
+              <select id="compare-region-b" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="경상남도 합천군" selected data-design-text-token="body-md">경상남도 합천군</option>
+                <option value="전북특별자치도 장수군" data-design-text-token="body-md">전북특별자치도 장수군</option>
+                <option value="전라남도 신안군" data-design-text-token="body-md">전라남도 신안군</option>
+                <option value="경기도 화성시" data-design-text-token="body-md">경기도 화성시</option>
+                <option value="충청북도 청주시" data-design-text-token="body-md">충청북도 청주시</option>
+                <option value="충청남도 예산군" data-design-text-token="body-md">충청남도 예산군</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Species Filter -->
+          <div class="lg:col-span-2">
+            <label data-component-id="select-native-species" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">비교 수종</span>
+              <select id="compare-species" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all" selected data-design-text-token="body-md">전체 수종</option>
+                <option value="소나무" data-design-text-token="body-md">소나무</option>
+                <option value="편백" data-design-text-token="body-md">편백</option>
+                <option value="황칠나무" data-design-text-token="body-md">황칠나무</option>
+                <option value="삼나무" data-design-text-token="body-md">삼나무</option>
+                <option value="백합나무" data-design-text-token="body-md">백합나무</option>
+                <option value="리기테다소나무" data-design-text-token="body-md">리기테다소나무</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Area Scale -->
+          <div class="lg:col-span-2">
+            <label data-component-id="select-native-area" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">보유 임야 면적</span>
+              <select id="compare-area" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="1" data-design-text-token="body-md">1 ha (10,000㎡)</option>
+                <option value="3" selected data-design-text-token="body-md">3 ha (30,000㎡)</option>
+                <option value="5" data-design-text-token="body-md">5 ha (50,000㎡)</option>
+                <option value="10" data-design-text-token="body-md">10 ha (100,000㎡)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Compare Action -->
+          <div class="lg:col-span-2 flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="btn-compare" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">지원금 비교</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Comparison Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 1. Summary KPI Row (3-column) -->
+      <section aria-label="지원금 비교 요약" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- KPI 1: Region A Expected Subsidy -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="kpi-a-label" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">지역 A 평균 예상 지원금</h3>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">payments</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-xs">
+            <p id="kpi-a-value" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">1,140</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">만원</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="kpi-a-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">전북특별자치도 장수군 · 3ha 기준 (평균 380만원/ha)</p>
+          </div>
+        </article>
+
+        <!-- KPI 2: Region B Expected Subsidy -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 id="kpi-b-label" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">지역 B 평균 예상 지원금</h3>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">account_balance</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-xs">
+            <p id="kpi-b-value" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">1,290</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">만원</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="kpi-b-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">경상남도 합천군 · 3ha 기준 (평균 430만원/ha)</p>
+          </div>
+        </article>
+
+        <!-- KPI 3: Best Subsidy & Delta -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">최대 지원 단가 수종</h3>
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">trending_up</span>
+          </header>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <p id="kpi-best-value" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">460</p>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">만원/ha</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm">
+            <p id="kpi-best-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">경상남도 합천군 · 편백 특화 조림 (국고 70% · 지방비 20%)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. 4:8 Split (Chart Left, Detailed Subsidy Table Right) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- Left: Species Subsidy Breakdown Chart (4 cols) -->
+        <article data-component-id="panel-chart" data-component-type="card" data-component-variant="outlined" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">수종별 ha당 지원 단가</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">국고 및 지방비 보조금 구성 (단위: 만원/ha)</p>
+            </div>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent-tint text-accent font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">단가 비교</span>
+          </header>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-chart-pine shrink-0"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">국고보조</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-chart-cedar shrink-0"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">지방비보조</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-sm bg-chart-amber shrink-0"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">특용·유망수종 가산</span>
+            </div>
+          </div>
+
+          <!-- Horizontal Stacked Bar Chart -->
+          <div id="subsidy-chart-bars" class="flex flex-col gap-gutter-md pt-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+
+        <!-- Right: Detailed Subsidy Comparison Table (8 cols) -->
+        <article data-component-id="panel-table" data-component-type="card" data-component-variant="outlined" class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">지역 · 수종별 지원금 상세 비교표</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">선택한 두 지자체와 수종 기준의 보조금 단가 및 예상 수령액입니다.</p>
+            </div>
+            <span id="compare-badge-count" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">8건 비교</span>
+          </header>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="pl-gutter-md pr-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">지자체</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">수종 · 대상 사업</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">재원 비율 (국고/지방/자부담)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap">
+                    <span data-design-text-token="label-md">기준 단가</span>
+                  </th>
+                  <th scope="col" class="pl-gutter-sm pr-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right whitespace-nowrap">
+                    <span data-design-text-token="label-md">예상 지원금</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="compare-empty-state" class="hidden px-gutter-lg py-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">선택한 비교 조건에 해당하는 지원금 기준이 없습니다.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">비교 수종을 &#39;전체 수종&#39;으로 변경하여 지자체별 전체 항목을 확인해 보세요.</p>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SUBSIDY_DATA = [
+        { region: '전북특별자치도 장수군', species: '소나무', project: '경제림 조림사업', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 380, bonus: 0 },
+        { region: '전북특별자치도 장수군', species: '편백', project: '미세먼지저감 공익조림', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 410, bonus: 30 },
+        { region: '전북특별자치도 장수군', species: '소나무', project: '큰나무가꾸기 숲가꾸기', govRate: 50, localRate: 50, selfRate: 0, unitPrice: 240, bonus: 0 },
+        { region: '경상남도 합천군', species: '편백', project: '편백 특화 경제림 조림', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 460, bonus: 50 },
+        { region: '경상남도 합천군', species: '소나무', project: '사유림 조림지가꾸기', govRate: 60, localRate: 30, selfRate: 10, unitPrice: 395, bonus: 0 },
+        { region: '경상남도 합천군', species: '삼나무', project: '우량목 육성 조림사업', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 420, bonus: 20 },
+        { region: '전라남도 신안군', species: '황칠나무', project: '도서지역 특용수 조림', govRate: 70, localRate: 30, selfRate: 0, unitPrice: 510, bonus: 80 },
+        { region: '전라남도 신안군', species: '소나무', project: '해안 방풍림 가꾸기', govRate: 60, localRate: 40, selfRate: 0, unitPrice: 360, bonus: 0 },
+        { region: '경기도 화성시', species: '백합나무', project: '탄소흡수원 조림사업', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 440, bonus: 40 },
+        { region: '경기도 화성시', species: '편백', project: '유아숲 인근 숲가꾸기', govRate: 50, localRate: 40, selfRate: 10, unitPrice: 310, bonus: 0 },
+        { region: '충청북도 청주시', species: '편백', project: '춘기 경제림 조림사업', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 430, bonus: 20 },
+        { region: '충청북도 청주시', species: '삼나무', project: '우량목 육성 조림사업', govRate: 70, localRate: 20, selfRate: 10, unitPrice: 405, bonus: 0 },
+        { region: '충청남도 예산군', species: '리기테다소나무', project: '조림지가꾸기 및 풀베기', govRate: 60, localRate: 30, selfRate: 10, unitPrice: 350, bonus: 0 },
+        { region: '충청남도 예산군', species: '소나무', project: '큰나무가꾸기 사업', govRate: 50, localRate: 40, selfRate: 10, unitPrice: 270, bonus: 0 }
+      ];
+
+      const regASelect = document.getElementById('compare-region-a');
+      const regBSelect = document.getElementById('compare-region-b');
+      const speciesSelect = document.getElementById('compare-species');
+      const areaSelect = document.getElementById('compare-area');
+      const compareBtn = document.getElementById('btn-compare');
+
+      function formatNumber(n) {
+        return n.toLocaleString('ko-KR');
+      }
+
+      function renderComparison() {
+        const regA = regASelect.value;
+        const regB = regBSelect.value;
+        const sp = speciesSelect.value;
+        const areaHa = parseInt(areaSelect.value, 10) || 1;
+
+        const rows = SUBSIDY_DATA.filter(function (d) {
+          const matchRegion = d.region === regA || d.region === regB;
+          const matchSpecies = sp === 'all' || d.species === sp;
+          return matchRegion && matchSpecies;
+        });
+
+        const rowsA = rows.filter(function (d) { return d.region === regA; });
+        const rowsB = rows.filter(function (d) { return d.region === regB; });
+
+        const avgA = rowsA.length ? Math.round(rowsA.reduce(function (s, r) { return s + r.unitPrice; }, 0) / rowsA.length) : 0;
+        const avgB = rowsB.length ? Math.round(rowsB.reduce(function (s, r) { return s + r.unitPrice; }, 0) / rowsB.length) : 0;
+
+        document.getElementById('kpi-a-value').textContent = formatNumber(avgA * areaHa);
+        document.getElementById('kpi-a-sub').textContent = regA + ' · ' + areaHa + 'ha 기준 (평균 ' + formatNumber(avgA) + '만원/ha)';
+
+        document.getElementById('kpi-b-value').textContent = formatNumber(avgB * areaHa);
+        document.getElementById('kpi-b-sub').textContent = regB + ' · ' + areaHa + 'ha 기준 (평균 ' + formatNumber(avgB) + '만원/ha)';
+
+        if (rows.length > 0) {
+          const best = rows.slice().sort(function (a, b) { return b.unitPrice - a.unitPrice; })[0];
+          document.getElementById('kpi-best-value').textContent = formatNumber(best.unitPrice);
+          document.getElementById('kpi-best-sub').textContent = best.region + ' · ' + best.species + ' (' + best.project + ')';
+        } else {
+          document.getElementById('kpi-best-value').textContent = '0';
+          document.getElementById('kpi-best-sub').textContent = '해당 조건의 지원 단가 정보 없음';
+        }
+
+        // Render Chart Bars (grouped by species)
+        const chartContainer = document.getElementById('subsidy-chart-bars');
+        chartContainer.innerHTML = '';
+        const speciesMap = {};
+        rows.forEach(function (r) {
+          if (!speciesMap[r.species] || r.unitPrice > speciesMap[r.species].unitPrice) {
+            speciesMap[r.species] = r;
+          }
+        });
+        const chartEntries = Object.values(speciesMap).sort(function (a, b) { return b.unitPrice - a.unitPrice; });
+        const maxPrice = 550;
+
+        if (chartEntries.length === 0) {
+          chartContainer.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant">비교할 수종 단가 데이터가 없습니다.</p>';
+        } else {
+          chartEntries.forEach(function (item) {
+            const basePrice = item.unitPrice - item.bonus;
+            const govPct = ((basePrice * (item.govRate / 100)) / maxPrice) * 100;
+            const localPct = ((basePrice * ((item.localRate + item.selfRate) / 100)) / maxPrice) * 100;
+            const bonusPct = (item.bonus / maxPrice) * 100;
+
+            const el = document.createElement('div');
+            el.className = 'flex flex-col gap-gutter-xs';
+            el.innerHTML =
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-body text-body-sm text-light-on-surface font-medium">' + item.species + '</span>' +
+                '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + formatNumber(item.unitPrice) + '만원</span>' +
+              '</div>' +
+              '<div class="w-full h-3 rounded-sm bg-light-surface-container flex overflow-hidden">' +
+                '<div class="h-full bg-chart-pine" style="width: ' + govPct.toFixed(1) + '%;"></div>' +
+                '<div class="h-full bg-chart-cedar" style="width: ' + localPct.toFixed(1) + '%;"></div>' +
+                (item.bonus > 0 ? '<div class="h-full bg-chart-amber" style="width: ' + bonusPct.toFixed(1) + '%;"></div>' : '') +
+              '</div>';
+            chartContainer.appendChild(el);
+          });
+        }
+
+        // Render Table
+        const tbody = document.getElementById('compare-table-body');
+        const emptyState = document.getElementById('compare-empty-state');
+        document.getElementById('compare-badge-count').textContent = formatNumber(rows.length) + '건 비교';
+        tbody.innerHTML = '';
+
+        if (rows.length === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          rows.forEach(function (r) {
+            const totalSubsidy = r.unitPrice * areaHa;
+            const regionTag = r.region === regA
+              ? 'bg-light-secondary-container text-light-on-secondary-container'
+              : 'bg-accent-tint text-accent';
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+            tr.innerHTML =
+              '<td class="pl-gutter-md pr-gutter-sm py-gutter-sm whitespace-nowrap">' +
+                '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md ' + regionTag + '" data-design-text-token="label-md">' + r.region + '</span>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm">' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-body text-body-md text-light-on-surface whitespace-nowrap" data-design-text-token="body-md">' + r.species + ' · ' + r.project + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm whitespace-nowrap">' +
+                '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">' + r.govRate + '% / ' + r.localRate + '% / ' + r.selfRate + '%</span>' +
+              '</td>' +
+              '<td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">' +
+                '<span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">' + formatNumber(r.unitPrice) + '만원/ha</span>' +
+              '</td>' +
+              '<td class="pl-gutter-sm pr-gutter-md py-gutter-sm text-right whitespace-nowrap">' +
+                '<span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">' + formatNumber(totalSubsidy) + '만원</span>' +
+              '</td>';
+            tbody.appendChild(tr);
+          });
+        }
+      }
+
+      compareBtn.addEventListener('click', renderComparison);
+      regASelect.addEventListener('change', renderComparison);
+      regBSelect.addEventListener('change', renderComparison);
+      speciesSelect.addEventListener('change', renderComparison);
+      areaSelect.addEventListener('change', renderComparison);
+
+      renderComparison();
+    })();
+  </script>
+
+
+</body></html>

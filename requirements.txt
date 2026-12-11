@@ -1,0 +1,2 @@
+# This project has no third-party Python dependencies.
+# The optional local static-file server uses Python's standard-library http.server.
